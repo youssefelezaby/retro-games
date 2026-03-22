@@ -1,0 +1,764 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Press+Start+2P&display=swap');
+
+:root {
+  --bg: #02030a;
+  --text: #eaf5ff;
+  --muted: #9eb2ca;
+  --accent: #5bc9ff;
+  --surface: rgba(10, 16, 30, 0.68);
+  --border: rgba(91, 201, 255, 0.28);
+  --max-width: 1200px;
+  --topbar-height: 72px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(91, 201, 255, 0.18), transparent 36%),
+    radial-gradient(circle at 80% 10%, rgba(255, 109, 225, 0.12), transparent 38%),
+    linear-gradient(180deg, #03040b 0%, #080b18 45%, #03040b 100%);
+  color: var(--text);
+  font-family: 'Orbitron', sans-serif;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100svh;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(91, 201, 255, 0.2);
+  background: linear-gradient(180deg, rgba(3, 6, 13, 0.95), rgba(7, 11, 22, 0.76));
+  backdrop-filter: blur(14px);
+}
+
+.topbar__brand {
+  border: 0;
+  background: transparent;
+  color: #f4f9ff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.topbar__nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.topbar__nav-button,
+.topbar__toggle {
+  border: 1px solid rgba(111, 143, 184, 0.35);
+  background: rgba(7, 13, 26, 0.72);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.topbar__nav-button:hover,
+.topbar__toggle:hover,
+.topbar__nav-button.is-active {
+  border-color: var(--accent);
+  background: rgba(16, 35, 63, 0.78);
+  transform: translateY(-1px);
+}
+
+.topbar__controls {
+  display: flex;
+  gap: 10px;
+}
+
+.home-page,
+.hub-page,
+.game-menu,
+.game-play {
+  width: 100%;
+  isolation: isolate;
+}
+
+.hero-section {
+  position: relative;
+  min-height: calc(100svh - 72px);
+  display: flex;
+  align-items: flex-end;
+  padding: 40px clamp(20px, 4vw, 56px) 70px;
+  overflow: hidden;
+}
+
+.hero-gridline {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(1, 3, 8, 0.4), rgba(1, 4, 10, 0.84)),
+    repeating-linear-gradient(
+      90deg,
+      rgba(92, 176, 255, 0.14) 0,
+      rgba(92, 176, 255, 0.14) 1px,
+      transparent 1px,
+      transparent 70px
+    );
+}
+
+.hero-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  opacity: 0.92;
+}
+
+.hero-copy {
+  position: relative;
+  width: min(620px, 100%);
+  display: grid;
+  gap: 16px;
+  z-index: 1;
+}
+
+.hero-kicker {
+  margin: 0;
+  color: #95d6ff;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+}
+
+.hero-copy h1,
+.hub-header h1,
+.game-menu__hero h1 {
+  margin: 0;
+  font-family: 'Press Start 2P', monospace;
+  line-height: 1.24;
+  font-size: clamp(1.35rem, 2.9vw, 2.5rem);
+  letter-spacing: 0.03em;
+}
+
+.hero-copy p,
+.hub-header p,
+.world-strip p,
+.game-menu__hero p,
+.game-play__hint {
+  margin: 0;
+  color: #c9d7ea;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.hero-actions,
+.game-menu__actions,
+.game-play__actions,
+.hub-machine__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.arcade-button {
+  border: 1px solid rgba(91, 201, 255, 0.45);
+  background: linear-gradient(180deg, rgba(29, 62, 102, 0.8), rgba(13, 24, 48, 0.95));
+  color: #ecf7ff;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease, border-color 0.2s ease;
+}
+
+.arcade-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.arcade-button--ghost {
+  background: rgba(9, 14, 26, 0.74);
+  border-color: rgba(207, 232, 255, 0.34);
+}
+
+.marquee {
+  border-block: 1px solid rgba(91, 201, 255, 0.2);
+  background: linear-gradient(90deg, rgba(6, 10, 20, 0.95), rgba(17, 27, 45, 0.95));
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+}
+
+.marquee__segment {
+  display: inline-flex;
+  gap: 40px;
+  padding: 12px 26px;
+}
+
+.marquee__segment span {
+  font-family: 'Press Start 2P', monospace;
+  color: #9edcff;
+  letter-spacing: 0.08em;
+  font-size: 0.68rem;
+}
+
+.worlds-section {
+  width: min(var(--max-width), 100%);
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 48px) clamp(16px, 2vw, 20px) 50px;
+  display: grid;
+  gap: 14px;
+}
+
+.world-strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(14px, 2vw, 20px);
+  padding: clamp(14px, 2vw, 20px);
+  background: linear-gradient(130deg, var(--strip-bg), var(--strip-bg-2));
+  border: 1px solid color-mix(in srgb, var(--strip-accent) 48%, transparent);
+  border-radius: 18px;
+}
+
+.world-strip__cabinet {
+  width: clamp(80px, 12vw, 120px);
+  aspect-ratio: 2 / 3;
+  background: linear-gradient(180deg, #1b243f, #0d1328);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+}
+
+.world-strip__screen {
+  width: 100%;
+  height: 60%;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4), transparent 32%),
+    linear-gradient(140deg, var(--strip-accent), rgba(255, 255, 255, 0.2));
+  box-shadow: 0 0 20px color-mix(in srgb, var(--strip-accent) 50%, transparent);
+}
+
+.world-strip__copy {
+  display: grid;
+  gap: 6px;
+}
+
+.world-strip__copy h2,
+.hub-machine__content h2,
+.game-menu__info-grid h2,
+.final-cta h2 {
+  margin: 0;
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  line-height: 1.4;
+}
+
+.world-strip__tagline,
+.hub-machine__tagline,
+.game-menu__kicker,
+.hud-label,
+.hub-header__kicker {
+  color: #95d6ff;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: 0.68rem;
+}
+
+.final-cta {
+  width: min(var(--max-width), 100%);
+  margin: 0 auto 60px;
+  padding: 26px clamp(18px, 4vw, 32px);
+  border-top: 1px solid rgba(97, 190, 255, 0.28);
+  display: grid;
+  gap: 12px;
+}
+
+.hub-page {
+  width: min(var(--max-width), 100%);
+  margin: 0 auto;
+  padding: 28px 16px 60px;
+}
+
+.hub-header {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.hub-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.hub-machine {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--machine-accent) 56%, transparent);
+  background: linear-gradient(140deg, rgba(7, 13, 25, 0.95), var(--machine-surface));
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hub-machine::after {
+  content: '';
+  position: absolute;
+  inset: auto -20% -70% 45%;
+  height: 260px;
+  background: radial-gradient(circle, var(--machine-glow), transparent 70%);
+  pointer-events: none;
+}
+
+.hub-machine__cabinet {
+  width: 120px;
+  height: 190px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #1f2638, #0c1020);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.hub-machine__bezel {
+  height: 22px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.hub-machine__screen {
+  height: 88px;
+  border-radius: 9px;
+  background:
+    radial-gradient(circle at 25% 30%, rgba(255, 255, 255, 0.5), transparent 40%),
+    linear-gradient(135deg, var(--machine-accent), #1f2240);
+  box-shadow: 0 0 18px var(--machine-glow);
+}
+
+.hub-machine__panel {
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.hub-machine__content {
+  display: grid;
+  gap: 8px;
+  align-content: center;
+}
+
+.game-menu,
+.game-play {
+  min-height: calc(100svh - var(--topbar-height));
+  background:
+    radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--game-accent) 32%, transparent), transparent 40%),
+    radial-gradient(circle at 80% 10%, color-mix(in srgb, var(--game-stripe) 25%, transparent), transparent 35%),
+    linear-gradient(150deg, var(--game-bg), var(--game-bg-2));
+  color: var(--game-text);
+  padding: clamp(18px, 2.5vw, 30px);
+  position: relative;
+}
+
+.cabinet-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cabinet-decor__machine {
+  position: absolute;
+  width: 140px;
+  height: 220px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(10, 13, 22, 0.72), rgba(4, 7, 15, 0.82));
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transform-style: preserve-3d;
+}
+
+.cabinet-decor__machine::before {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--cabinet-accent), rgba(255, 255, 255, 0.24));
+  box-shadow: 0 0 20px var(--cabinet-accent);
+}
+
+.cabinet-decor__machine--left {
+  left: -36px;
+  top: 22%;
+  transform: perspective(900px) rotateY(26deg) rotateX(3deg);
+}
+
+.cabinet-decor__machine--right {
+  right: -36px;
+  top: 30%;
+  transform: perspective(900px) rotateY(-26deg) rotateX(3deg);
+}
+
+.cabinet-decor__machine--rear {
+  left: 50%;
+  top: -110px;
+  transform: translateX(-50%) perspective(900px) rotateX(40deg);
+  opacity: 0.45;
+}
+
+.game-menu__hero,
+.game-menu__info-grid,
+.game-play__hud,
+.game-play__controls,
+.game-play__stage,
+.game-play__hint {
+  width: min(var(--max-width), 100%);
+  margin-inline: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.game-menu__hero {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.game-menu__info-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.game-menu__info-grid article {
+  background: var(--game-surface);
+  border: 1px solid color-mix(in srgb, var(--game-accent) 46%, transparent);
+  border-radius: 14px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.game-menu__info-grid ul,
+.leaderboard-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.leaderboard-list li {
+  display: grid;
+  gap: 4px;
+}
+
+.leaderboard-list strong {
+  color: #fff;
+  font-size: 0.92rem;
+}
+
+.leaderboard-list small {
+  color: rgba(235, 244, 255, 0.66);
+  font-size: 0.72rem;
+}
+
+.game-play {
+  display: grid;
+  gap: clamp(10px, 1.8vh, 16px);
+  height: calc(100svh - var(--topbar-height));
+  padding: clamp(14px, 2.8vh, 28px) clamp(14px, 2.6vw, 28px);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.game-play__hud {
+  display: grid;
+  gap: clamp(8px, 1.2vh, 12px);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.game-play__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.game-play__hud > div {
+  background: var(--game-surface);
+  border: 1px solid color-mix(in srgb, var(--game-accent) 46%, transparent);
+  border-radius: 12px;
+  padding: clamp(8px, 1.3vh, 12px);
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.game-play__hud strong {
+  font-size: clamp(0.96rem, 1.7vw, 1.2rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.game-play__stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.arcade-game-panel {
+  width: min(980px, 100%);
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: clamp(8px, 1.2vh, 14px);
+  justify-items: center;
+  align-content: stretch;
+}
+
+.arcade-game-canvas {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  border: 1px solid color-mix(in srgb, var(--game-accent) 55%, transparent);
+  border-radius: 10px;
+  background: rgba(5, 8, 16, 0.78);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.06), 0 0 34px color-mix(in srgb, var(--game-accent) 28%, transparent);
+}
+
+.arcade-game-canvas--wide {
+  width: auto;
+}
+
+.game-panel__status {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: clamp(0.74rem, 1.1vw, 0.9rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(239, 247, 255, 0.9);
+}
+
+.touch-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.touch-controls__button {
+  border: 1px solid color-mix(in srgb, var(--game-accent) 55%, transparent);
+  background: color-mix(in srgb, var(--game-bg-2) 70%, black);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 9px 12px;
+  min-width: 80px;
+  cursor: pointer;
+}
+
+.touch-controls__button:active {
+  transform: translateY(1px);
+}
+
+.game-play__hint {
+  text-align: center;
+  font-size: 0.78rem;
+  color: rgba(228, 239, 253, 0.8);
+}
+
+@media (max-height: 900px) {
+  .game-play {
+    gap: 8px;
+    padding-block: 10px;
+  }
+
+  .game-play__hud > div {
+    padding: 7px;
+  }
+
+  .game-play__controls .arcade-button {
+    padding: 7px 12px;
+    font-size: 0.66rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .touch-controls {
+    display: none;
+  }
+
+  .arcade-game-panel {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-height: 760px) {
+  .game-play__hud {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .touch-controls__button {
+    font-size: 0.64rem;
+    min-width: 68px;
+    padding: 7px 9px;
+  }
+}
+
+.warp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(4, 15, 34, 0.2), rgba(2, 5, 12, 0.95));
+}
+
+.warp-overlay__tunnel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.warp-overlay__ring {
+  position: absolute;
+  width: min(58vw, 560px);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  border: 1px solid rgba(118, 207, 255, 0.6);
+  box-shadow: inset 0 0 30px rgba(91, 201, 255, 0.35), 0 0 20px rgba(255, 109, 225, 0.28);
+}
+
+.warp-overlay__label {
+  position: relative;
+  font-family: 'Press Start 2P', monospace;
+  color: #d9f4ff;
+  font-size: clamp(0.62rem, 1.9vw, 0.9rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .topbar {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+
+  .topbar__nav,
+  .topbar__controls {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .hero-section {
+    min-height: calc(92svh - 72px);
+    align-items: center;
+    padding-bottom: 36px;
+  }
+
+  .world-strip,
+  .hub-machine {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-machine__cabinet,
+  .world-strip__cabinet {
+    width: 110px;
+  }
+
+  .game-menu__info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .game-play__hud {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cabinet-decor__machine {
+    opacity: 0.3;
+  }
+}
+
+@media (max-width: 620px) {
+  .world-strip,
+  .hub-machine,
+  .game-menu__info-grid article,
+  .game-play__hud > div {
+    padding: 12px;
+  }
+
+  .game-menu__info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .game-play__hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .arcade-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .game-play__controls .arcade-button,
+  .touch-controls__button {
+    width: auto;
+  }
+
+  .touch-controls {
+    width: min(430px, 100%);
+  }
+
+  .game-play__controls,
+  .game-menu__actions,
+  .hero-actions,
+  .hub-machine__actions {
+    width: 100%;
+  }
+}
